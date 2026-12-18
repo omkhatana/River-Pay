@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>River Pay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#050505;--mut:#5a5f69;--blue:#548cff;--deep:#2f62d9;--tint:#f2f6ff;--line:#e4e7ec}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,system-ui,sans-serif;line-height:1.05;margin:0;text-wrap:balance;font-weight:600;letter-spacing:-.02em}
+h2{font-size:clamp(30px,4vw,44px)}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(40px,6vw,88px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.lead{font-size:17px;color:var(--mut);max-width:62ch;margin-top:14px}
+.b{color:var(--blue)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:12px}.stack td{display:flow-root;border:0!important;padding:3px 0;padding-inline-start:8.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:8em;margin-inline-start:-8.5em;white-space:normal;color:var(--mut);font-weight:400}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:10px;font:600 19px "Inter Tight",Inter,sans-serif;letter-spacing:-.01em}
+.nav nav{display:flex;align-items:center;gap:22px;font-size:15px}
+.nav nav a{text-decoration:none;color:#2b2f36}
+.nav nav a:hover{color:var(--ink);text-decoration:underline}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;border-radius:8px;font:600 15.5px Inter,system-ui,sans-serif;text-decoration:none;border:1px solid var(--ink);cursor:pointer}
+.btn.pri{background:var(--ink);color:#fff}
+.btn.sec{background:#fff;color:var(--ink)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:14px}
+.btn:focus-visible,.tab:focus-visible,.copy:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media(max-width:640px){.nav nav a:not(.btn){display:none}}
+</style>
+<header class="band nav" style="padding-block:12px">
+  <div class="wrap">
+    <div class="brand">
+      <svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#050505"/><path d="M6 13c3.2-3 6.8-3 10 0s6.8 3 10 0M6 20c3.2-3 6.8-3 10 0s6.8 3 10 0" stroke="#548cff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+      River Pay
+    </div>
+    <nav aria-label="Sections"><a href="#problem">Problem</a><a href="#different">Why different</a><a href="#roadmap">Roadmap</a><a class="btn pri sm" href="#contact">Contact</a></nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;padding-top:clamp(28px,4vw,56px)}
+.hero>.wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,64px);align-items:center}
+@media(max-width:860px){.hero>.wrap{grid-template-columns:minmax(0,1fr)}}
+.hero h1{font-size:clamp(40px,6vw,64px)}
+.hero .lead{font-size:clamp(17px,1.5vw,19px);margin-top:20px}
+.stage{display:inline-flex;align-items:center;gap:8px;margin-bottom:22px;border:1px solid var(--line);border-radius:99px;padding:5px 14px;font-size:14px;color:#2b2f36}
+.stage i{width:8px;height:8px;border-radius:2px;background:var(--blue)}
+.pts{list-style:none;padding:0;margin:28px 0 0;display:grid;gap:11px}
+.pts li{display:flex;gap:11px;align-items:flex-start}
+.pts li::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:2px;background:var(--blue)}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+</style>
+<section class="band hero" aria-labelledby="h1">
+  <div class="wrap">
+    <div>
+      <span class="stage"><i></i>Concept stage · Gujarat, India</span>
+      <h1 id="h1">Payments that <span class="b">keep working</span> when UPI, the bank or the network <span class="b">fails.</span></h1>
+      <p class="lead">Every UPI app assumes the mobile network, the bank and UPI are all working at the same moment. River Pay is designed for the moments when they aren't, and it adds the protections UPI has never had.</p>
+      <ul class="pts">
+        <li>Shops get an instant, verified confirmation, even with no internet</li>
+        <li>No lending and no credit risk: people only ever spend their own money</li>
+        <li>Undo, a silent SOS and hidden payer details, built in for everyone</li>
+      </ul>
+      <div class="cta"><a class="btn pri" href="#different">See how it's different →</a><a class="btn sec" href="#contact">Contact the founder</a></div>
+    </div>
+
+<style>
+.demo{position:relative;isolation:isolate;display:grid;justify-items:center;gap:16px;padding-block:8px}
+.dotbg{position:absolute;z-index:-1;top:-8%;bottom:14%;left:-20%;right:calc(-5vw - 16px)}
+.dotbg canvas{width:100%;height:100%;display:block}
+.phone{width:min(300px,80vw);aspect-ratio:300/610;background:#050505;border-radius:44px;padding:11px;box-shadow:0 30px 60px -24px rgba(5,5,5,.45),inset 0 0 0 2px #23262b}
+.scr{position:relative;height:100%;border-radius:34px;background:#f7f9fc;color:#050505;overflow:hidden;display:flex;flex-direction:column;font-size:14px}
+.sb{display:flex;justify-content:space-between;align-items:center;padding:12px 22px 6px;font-size:12.5px;font-weight:600}
+.notch{position:absolute;top:8px;left:50%;translate:-50% 0;width:90px;height:24px;background:#050505;border-radius:99px}
+.ah{display:flex;align-items:center;gap:8px;padding:8px 18px 12px;font:600 15px "Inter Tight",Inter,sans-serif}
+.body{flex:1;padding:4px 16px 16px;display:flex;flex-direction:column;gap:12px}
+.ban{background:#fff;color:#050505;border:1px solid #d9dee6;border-radius:10px;padding:9px 12px;font-size:13px;font-weight:550;display:flex;gap:8px;align-items:center}
+.ban::before{content:"";flex:none;width:8px;height:8px;border-radius:2px;background:#050505}
+.ban.ok{background:#eaf1ff;border-color:#cddcff}.ban.ok::before{background:#548cff}
+.card{background:#fff;border-radius:16px;padding:18px;border:1px solid #e6eaf0}
+.amt{font:700 34px "Inter Tight",Inter,sans-serif;letter-spacing:-.03em;line-height:1.1}
+.to{color:#5a5f69;margin-top:2px}
+.ok{display:flex;align-items:center;gap:8px;margin-top:14px;font-weight:600;color:#2f62d9}
+.small{font-size:12.5px;color:#5a5f69;line-height:1.45}
+.row{display:flex;justify-content:space-between;padding:9px 0;border-top:1px solid #edf0f4;font-size:13px}
+.pbtn{display:block;text-align:center;border-radius:10px;padding:11px;font-weight:600;margin-top:12px}
+.pbtn.o{background:#050505;color:#fff}.pbtn.g{background:#eaf1ff;color:#050505}
+.timer{font-variant-numeric:tabular-nums}
+.nb{margin-top:auto;display:flex;justify-content:space-around;padding:10px 8px 16px;border-top:1px solid #e6eaf0;background:#fff;font-size:11.5px;color:#8a8f98}
+.nb span{display:grid;justify-items:center;gap:4px}
+.nb i{width:20px;height:20px;border-radius:6px;background:#e4e8ef;display:block}
+.nb .on{color:#050505;font-weight:600}.nb .on i{background:#548cff}
+.tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:440px}
+.tab{min-height:44px;padding:0 15px;border-radius:8px;border:1px solid var(--line);background:#fff;color:var(--ink);font:500 14.5px Inter,system-ui,sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cap{max-width:390px;text-align:center;color:#2b2f36;font-size:15px;min-height:3em;background:rgba(255,255,255,.85);border-radius:8px;padding:4px 8px}
+.note{font-size:13px;color:var(--mut)}
+</style>
+    <div class="demo">
+      <div class="dotbg" aria-hidden="true"><canvas id="dots"></canvas></div>
+      <div class="phone" aria-live="polite"><div class="scr" id="scr"></div></div>
+      <div class="tabs" role="tablist" aria-label="Walkthrough" id="tabs"></div>
+      <p class="cap" id="cap"></p>
+      <p class="note">Concept walkthrough with sample names. No real payments.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+#problem{border-top:1px solid var(--line)}
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,3vw,36px);margin-top:40px}
+@media(max-width:900px){.facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.facts{grid-template-columns:minmax(0,1fr)}}
+.fact{border-top:2px solid var(--ink);padding-top:16px}
+.fact b{display:block;font:600 clamp(36px,4.4vw,52px) "Inter Tight",Inter,sans-serif;line-height:1;letter-spacing:-.03em}
+.fact.hot{border-color:var(--blue)}.fact.hot b{color:var(--blue)}
+.fact p{margin-top:10px;color:var(--mut)}
+.src{margin-top:28px;font-size:13px;color:var(--mut);max-width:90ch}
+</style>
+<section class="band" id="problem" aria-labelledby="h2p">
+  <div class="wrap">
+    <h2 id="h2p">India pays digitally, but has <span class="b">no backup</span> for the day it fails.</h2>
+    <p class="lead">When the network drops or UPI goes down, shops turn customers away, people are stranded without cash, and villages, highways and disaster areas fall back to cash, exactly when money matters most.</p>
+    <div class="facts">
+      <div class="fact hot"><b>Several</b><p>nationwide UPI outages in 2025 alone, each one disrupting payments across the country.</p></div>
+      <div class="fact"><b>₹500</b><p>RBI's limit on a fully offline payment today. Everything bigger needs a working network.</p></div>
+      <div class="fact"><b>12.6 lakh</b><p>UPI fraud cases in 2024-25, worth about ₹981 crore, with no way for a victim to signal danger.</p></div>
+      <div class="fact"><b>No undo</b><p>in UPI. Money sent to the wrong number means a dispute, or hoping the receiver returns it.</p></div>
+    </div>
+    <p class="src">On 13 November 2026, one telecommunications failure grounded every flight in the United States. Payment systems share the same weakness. Sources: news reports on UPI outages (2025), RBI offline payments framework, Parliament data on UPI fraud (Dec 2025), FAA ground stop reports (Nov 2026).</p>
+  </div>
+</section>
+
+<style>
+#different{background:var(--tint);border-block:1px solid var(--line)}
+.cmp{width:100%;border-collapse:collapse;margin-top:32px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.cmp th,.cmp td{text-align:start;padding:16px 18px;border-bottom:1px solid var(--line);vertical-align:top}
+.cmp thead th{font-size:14px;color:var(--mut);font-weight:500}
+.cmp thead th:last-child{color:var(--deep);font-weight:600}
+.cmp td:first-child{font-weight:600}
+.cmp td:nth-child(2){color:var(--mut)}
+.cmp td:last-child{font-weight:600}
+.cmp td:last-child::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;background:var(--blue);margin-inline-end:9px;vertical-align:1px}
+.cmp tr:last-child td{border-bottom:0}
+@media(max-width:600px){.cmp td:last-child::before{display:none}}
+</style>
+<section class="band" id="different" aria-labelledby="h2d">
+  <div class="wrap">
+    <h2 id="h2d">Built for the moments other payment apps <span class="b">fail.</span></h2>
+    <p class="lead">River Pay is not another UPI app. It is designed around one idea: a payment should go through, whatever is failing around it.</p>
+    <div class="scroll">
+      <table class="cmp stack">
+        <thead><tr><th>When this happens</th><th>Typical UPI app</th><th>River Pay</th></tr></thead>
+        <tbody id="cmp"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(14px,2.5vw,24px);margin-top:36px}
+@media(max-width:900px){.who{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:460px){.who{grid-template-columns:minmax(0,1fr)}}
+.who div{border:1px solid var(--line);border-radius:12px;padding:22px}
+.who h3{font-size:20px}
+.who p{margin-top:8px;color:var(--mut)}
+.safe{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:64px;align-items:start}
+@media(max-width:760px){.safe{grid-template-columns:minmax(0,1fr)}}
+.safe ul{list-style:none;padding:0;margin:0}
+.safe li{padding:15px 0;border-top:1px solid var(--line);display:flex;gap:14px}
+.safe li:last-child{border-bottom:1px solid var(--line)}
+.safe li::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:2px;background:var(--blue)}
+</style>
+<section class="band" aria-labelledby="h2w">
+  <div class="wrap">
+    <h2 id="h2w">Made for everyone, <span class="b">essential</span> for some.</h2>
+    <div class="who" id="who"></div>
+    <div class="safe">
+      <div>
+        <h2 style="font-size:clamp(26px,3.4vw,38px)">Safe by design.</h2>
+        <p class="lead">River Pay is built on proven, standard technology and works with licensed financial partners. The way it all fits together is our own design, and we are protecting it.</p>
+      </div>
+      <ul id="safe"></ul>
+    </div>
+  </div>
+</section>
+
+<style>
+#roadmap{background:var(--ink);color:#fff}
+#roadmap .lead{color:#b9bec8}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));margin-top:40px}
+.steps div{padding:18px 18px 0 0;border-top:2px solid #34373d}
+.steps div.now{border-color:var(--blue)}
+.steps h3{font-size:19px}
+.steps span{display:block;font-size:14px;color:#8d929c;margin-bottom:6px}
+.steps div.now span{color:var(--blue)}
+.steps p{margin-top:8px;color:#c9cdd4;font-size:15px}
+@media(max-width:900px){.steps{grid-template-columns:minmax(0,1fr)}.steps div{border-top:0;border-left:2px solid #34373d;padding:0 0 22px 18px}.steps div.now{border-color:var(--blue)}}
+</style>
+<section class="band" id="roadmap" aria-labelledby="h2r">
+  <div class="wrap">
+    <h2 id="h2r">Where River Pay is today, and <span class="b">what comes next.</span></h2>
+    <p class="lead">We are at the research and concept stage, with the regulations, partners, security model and business model already mapped.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<style>
+.contact{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:760px){.contact{grid-template-columns:minmax(0,1fr)}}
+.ccard{border:1px solid var(--line);border-radius:14px;padding:26px}
+.ccard h3{font-size:24px}
+.ccard .role{color:var(--mut);margin-top:4px}
+.mail{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px}
+.mail code{font:500 16px Inter,system-ui,sans-serif;background:var(--tint);padding:10px 14px;border-radius:8px;overflow-wrap:anywhere}
+.copy{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--ink);background:#fff;color:var(--ink);font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
+footer{font-size:13px;color:var(--mut);border-top:1px solid var(--line)}
+</style>
+<section class="band" id="contact" aria-labelledby="h2c">
+  <div class="wrap contact">
+    <div>
+      <h2 id="h2c">Talk to us.</h2>
+      <p class="lead">We have begun reaching out to India's space agencies and are preparing to approach banks and payment partners. If you would like to support, partner or advise, we would be glad to hear from you.</p>
+    </div>
+    <div class="ccard">
+      <h3>Om J. Khatana</h3>
+      <p class="role">Founder, River Pay · Gandhinagar, Gujarat</p>
+      <div class="mail"><code id="em">omkhatana16@gmail.com</code><button class="copy" id="cp" type="button">Copy email</button></div>
+      <p style="margin-top:14px;color:var(--mut);font-size:14px">Company registration in progress.</p>
+    </div>
+  </div>
+</section>
+<footer class="band" style="padding-block:22px"><div class="wrap">River Pay concept page. Phone screens show the planned experience using sample names; no real payments are made.</div></footer>
+
+<script>
+{
+const ck='<svg width="18" height="18" viewBox="0 0 20 20" aria-hidden="true"><rect width="20" height="20" rx="6" fill="#548cff"/><path d="M5.5 10.5l3 3 6-6.5" stroke="#fff" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const sig='<svg width="17" height="12" viewBox="0 0 17 12" aria-hidden="true"><rect x="0" y="8" width="3" height="4" rx="1" fill="currentColor"/><rect x="4.5" y="5.5" width="3" height="6.5" rx="1" fill="currentColor"/><rect x="9" y="3" width="3" height="9" rx="1" fill="currentColor"/><rect x="13.5" y="0" width="3" height="12" rx="1" fill="currentColor"/></svg>';
+const logo='<svg width="22" height="22" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#050505"/><path d="M6 13c3.2-3 6.8-3 10 0s6.8 3 10 0M6 20c3.2-3 6.8-3 10 0s6.8 3 10 0" stroke="#548cff" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>';
+const sb=net=>`<div class="notch"></div><div class="sb"><span>9:41</span><span style="display:flex;gap:6px;align-items:center">${net}</span></div>`;
+const head=t=>`<div class="ah">${logo}${t}</div>`;
+const nav='<div class="nb" aria-hidden="true"><span><i></i>Home</span><span class="on"><i></i>Pay</span><span><i></i>History</span><span><i></i>Profile</span></div>';
+const scenes=[
+ {id:'outage',tab:'UPI is down',cap:'UPI is facing a nationwide outage. A River Pay user still pays, and the shop is paid straight away.',
+  html:()=>sb(sig+' 4G')+head('River Pay')+`<div class="body"><div class="ban">UPI is facing an outage right now</div><div class="card"><div class="small">Paid</div><div class="amt">₹240</div><div class="to">to Shree Tea Stall</div><div class="ok">${ck}Confirmed</div></div><p class="small">The shop has been paid. Everything settles automatically once UPI is back.</p></div>`},
+ {id:'nosignal',tab:'No network',cap:'No mobile signal at all. The payment is still confirmed and reaches the bank over a backup route.',
+  html:()=>sb('No service')+head('River Pay')+`<div class="body"><div class="ban">No mobile network</div><div class="card"><div class="small">Paid</div><div class="amt">₹120</div><div class="to">to Patel Kirana Store</div><div class="ok">${ck}Confirmed with no network</div></div><div class="ban ok">Sent over a backup route. Satellite where nothing else reaches.</div></div>`},
+ {id:'shop',tab:'Shop view',cap:'The shopkeeper sees an instant, verified confirmation on their own phone, even when the shop has no internet.',
+  html:()=>sb('No service')+head('River Pay for shops')+`<div class="body"><div class="card"><div class="small">Received</div><div class="amt">₹240</div><div class="ok">${ck}Payment verified</div><p class="small" style="margin-top:8px">Checked on this phone, with no internet needed.</p></div><div class="card" style="padding:12px 16px"><div class="small" style="margin-bottom:4px">Today</div><div class="row"><span>River Pay customer</span><b>₹240</b></div><div class="row"><span>River Pay customer</span><b>₹85</b></div><div class="row"><span>River Pay customer</span><b>₹410</b></div></div></div>`},
+ {id:'undo',tab:'Undo',cap:'Sent money to the wrong number? River Pay gives a short window to take it back. UPI has no undo.',
+  html:()=>sb(sig+' 4G')+head('River Pay')+`<div class="body"><div class="card"><div class="small">Sent</div><div class="amt">₹2,000</div><div class="to">to Ramesh K.</div><p class="small" style="margin-top:12px">Wrong person? You can still cancel this payment.</p><span class="pbtn o">Undo · <span class="timer" id="tm">4:52</span> left</span></div><p class="small">Undo is for mistakes. Once the window closes, the payment is final.</p></div>`},
+ {id:'sos',tab:'Silent SOS',cap:'If someone is forcing a person to pay, River Pay quietly holds the money and alerts the trusted person they chose.',
+  html:()=>sb(sig+' 4G')+head('River Pay alert')+`<div class="body"><div class="ban">Silent SOS from Mom's River Pay</div><div class="card"><div class="small">Payment held</div><div class="amt">₹9,500</div><p class="to" style="margin-top:6px">Mom may be under pressure to pay someone right now.</p><span class="pbtn o">Call Mom</span><span class="pbtn g">Freeze her River Pay</span></div></div>`},
+ {id:'private',tab:'Privacy',cap:'The person or shop being paid never sees the payer\u2019s name, phone number or UPI ID.',
+  html:()=>sb(sig+' 4G')+head('River Pay')+`<div class="body"><div class="card"><div class="small">Received</div><div class="amt">₹180</div><div class="to">from River Pay customer</div><div class="ok">${ck}Verified</div></div><div class="ban ok">Name, phone number and UPI ID stay hidden from the receiver.</div><p class="small">River Pay still knows who both people are, so the law can always find them. Strangers can't.</p></div>`}
+];
+const scr=document.getElementById('scr'),tabs=document.getElementById('tabs'),cap=document.getElementById('cap');
+tabs.innerHTML=scenes.map((s,i)=>`<button class="tab" role="tab" id="t-${s.id}" aria-selected="${i===0}" data-i="${i}">${s.tab}</button>`).join('');
+let timer=null,cur=0;
+const show=i=>{cur=i;const s=scenes[i];scr.innerHTML=s.html()+nav;cap.textContent=s.cap;
+ tabs.querySelectorAll('.tab').forEach((b,j)=>b.setAttribute('aria-selected',j===i));
+ clearInterval(timer);
+ if(s.id==='undo'){let t=292;const el=document.getElementById('tm');timer=setInterval(()=>{t=t>0?t-1:292;el.textContent=Math.floor(t/60)+':'+String(t%60).padStart(2,'0')},1000)}};
+tabs.addEventListener('click',e=>{const b=e.target.closest('.tab');if(b)show(+b.dataset.i)});
+tabs.addEventListener('keydown',e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){const n=(cur+(e.key==='ArrowRight'?1:scenes.length-1))%scenes.length;show(n);document.getElementById('t-'+scenes[n].id).focus()}});
+show(0);
+
+const cv=document.getElementById('dots');
+const draw=()=>{const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(r.width*dpr);cv.height=Math.round(r.height*dpr);const x=cv.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);x.clearRect(0,0,r.width,r.height);
+ let seed=11;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const s=6,g=2,W=r.width,H=r.height;
+ for(let px=0;px<W;px+=s+g){const t=px/W;const fade=Math.min(1,Math.max(0,(t-.05)/.35));
+  for(let py=0;py<H;py+=s+g){const c1=H*(.62+.16*Math.sin(t*5.5+.4))-t*H*.18,c2=H*(.34+.1*Math.sin(t*7+2.1));
+   const w1=H*(.1+.22*t),w2=H*(.05+.08*t);let p=Math.max(1-Math.abs(py-c1)/w1,.7*(1-Math.abs(py-c2)/w2),0);p=p*p*fade;
+   if(rnd()<p){x.globalAlpha=.3+.7*Math.min(1,p*1.3);x.fillStyle=rnd()<.28?'#2f62d9':'#548cff';x.fillRect(px,py,s,s)}
+   else if(rnd()<.035*fade){x.globalAlpha=.18;x.fillStyle='#548cff';x.fillRect(px,py,s,s)}}}
+ x.globalAlpha=1};
+const ro=new ResizeObserver(draw);ro.observe(cv);
+
+const cmp=[
+ ['UPI goes down','Payment fails','Still goes through'],
+ ['No mobile network','Payment fails','Works, with satellite where nothing else reaches'],
+ ['The shop has no internet','Shop can\u2019t confirm the payment','Instant, verified confirmation'],
+ ['Money sent to the wrong person','No undo','Short undo window'],
+ ['Someone forces you to pay','No way to signal danger','Silent SOS to a trusted person'],
+ ['Paying a stranger','Your name, and often your number, is shown','Payer details stay hidden'],
+ ['The app\u2019s own servers fail','Payments stop','Payments continue']
+];
+document.getElementById('cmp').innerHTML=cmp.map(r=>`<tr>${r.map(c=>`<td>${c}</td>`).join('')}</tr>`).join('');
+
+const who=[
+ ['Shopkeepers','Never lose a sale, or give risky credit, because UPI or the network is down.'],
+ ['Families and elderly parents','Protection from scams and mistakes, with a trusted person one tap away.'],
+ ['Villages, highways and disaster areas','Payments that keep working where the network is weak or gone.'],
+ ['Everyone who uses UPI','A backup for the day UPI fails, plus undo and privacy every day.']
+];
+document.getElementById('who').innerHTML=who.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
+
+const safe=[
+ 'Your money stays in your own bank account until you spend it.',
+ 'No loans and no credit. Nobody can spend more than their own money.',
+ 'Licensed partner banks move every rupee.',
+ 'Payment data stays in India, as RBI requires.',
+ 'Designed so that no single failure, not even our own servers, stops payments.'
+];
+document.getElementById('safe').innerHTML=safe.map(s=>`<li><span>${s}</span></li>`).join('');
+
+const steps=[
+ ['Now','Research and concept','Regulations, partners, security and the business model mapped.',1],
+ ['Next','Company and patent','Company registration and patent filing.'],
+ ['Then','Working prototype','A first version of the app for buyers and shops.'],
+ ['Pilot','Gujarat shops','A small pilot with shops and a licensed payment partner.'],
+ ['Scale','Across India','Partner banks, satellite routes and nationwide launch.']
+];
+document.getElementById('steps').innerHTML=steps.map(s=>`<div class="${s[3]?'now':''}"><span>${s[0]}</span><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+
+const cp=document.getElementById('cp');
+cp.addEventListener('click',async()=>{const em=document.getElementById('em');try{await navigator.clipboard.writeText(em.textContent);cp.textContent='Copied'}catch(e){const r=document.createRange();r.selectNodeContents(em);const s=getSelection();s.removeAllRanges();s.addRange(r);cp.textContent='Selected, press copy'}setTimeout(()=>cp.textContent='Copy email',2200)});
+}
+</script>
+</body>
+</html>
